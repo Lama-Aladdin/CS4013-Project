@@ -16,11 +16,18 @@ advanceYear(): if the student is already in the final year (programme.getDuratio
 update student.java
 */
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+
 public class Enrolment{
   private Student student;
   private Programme programme;
   private String startYear;
   private int yearOfStudy;
+  private List<ModuleResult> results = new ArrayList<>();
 
   public Enrolment(String student, String programme, String startYear){
     this.student = student;
@@ -54,5 +61,24 @@ public class Enrolment{
     }
   }
 
+  public void addResult(ModuleResult r){
+    results.add(r);
+  }
+
+  public List<ModuleResult> getResults(){
+    return new ArrayList<>(results);
+  }
+
+  public List<ModuleResult> getBestResults() {
+    Map<String, ModuleResult> best = new LinkedHashMap<>(); 
+    for (ModuleResult r : results) {
+        String code = r.getModule().getCode();
+        ModuleResult current = best.get(code);      
+        if (current == null
+                || r.getEffectiveGrade().getQpv() > current.getEffectiveGrade().getQpv()) {
+            best.put(code, r);                          
+        }
+    }
+    return new ArrayList<>(best.values());
   
 }
