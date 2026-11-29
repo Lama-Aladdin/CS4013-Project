@@ -32,14 +32,18 @@ import model.Member;
 
 public class RecordsSystem{
 
-  private final //?
-  private final //?
-  private final //?
-  private final //?
-  private final
+  private final DepartmentRepository departments;
+  private final FacultyRepository faculty;
+  private final ProgrammeRepository programmes;
+  private final StudentRepository students;
+  private final EnrolmentRepository enrolments;
   
   public RecordSystem(String ...){
-
+    departments = new DepartmentRepository( csv + "departments.csv")
+    faculty = new FacultyRepository( csv + "faculty.csv")
+    programmes = new ProgrammeRepository( csv + "programmes.csv")
+    students = new StudentRepository(csv + "students.csv")
+    enrolments = new EnrolmentRepository(csv + "enrolments.csv")
     
   }
   
