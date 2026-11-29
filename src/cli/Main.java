@@ -7,8 +7,17 @@ import model.Faculty;
 import model.Student;
 import service.RecordsSystem;
 
-
+/**
+ * Starts the UL Student Records System.
+ */
 public class Main {
+
+  /**
+   * Loads all data, logs the user in as a student, faculty member or
+   * department, opens their menu, and saves everything when they exit.
+   *
+   * @param args not used
+   */
   public static void main(String[] args) {
 
         RecordsSystem system = new RecordsSystem("csv/");
@@ -53,9 +62,8 @@ public class Main {
             System.out.println("Unknown choice or ID.");
             return;
         }
-        menu.run();                                         // ← POLYMORPHISM: runs whichever menu it is
+        menu.run();
 
-        // 6. Save everything
         try {
             system.saveAll();
             System.out.println("Saved. Goodbye!");
@@ -64,9 +72,6 @@ public class Main {
         }
     }
 }
-
-    
-
         
 
     
