@@ -10,6 +10,7 @@ import model.ModuleResult;
 import model.ProgressionDecision;
 import model.ProgressionStatus;
 import model.TaughtPostgradProgramme;
+import model.QCACalculator;
 
 /**
  * Progression rules for taught postgraduate (master's) programmes
@@ -128,11 +129,12 @@ public class TaughtPostgradProgressionRule implements ProgressionRule {
 
         TaughtPostgradProgramme programme = (TaughtPostgradProgramme) e.getProgramme();
 
-        Module dissertation = programme.getDissertation();
+        String dissertationCode = programme.getDissertation();
 
         for (ModuleResult result : results) {
-            if (result.getModule().getCode().equals(dissertation.getCode()))
+            if (result.getModule().getCode().equals(dissertationCode)) {
                 return result.getEffectiveGrade().getQpv() >= MIN_DISSERTATION.getQpv();
+            }
         }
 
         // Dissertation result not found.

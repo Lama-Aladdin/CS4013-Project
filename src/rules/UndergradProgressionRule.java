@@ -8,6 +8,7 @@ import model.Module;
 import model.ModuleResult;
 import model.ProgressionDecision;
 import model.ProgressionStatus;
+import model.QCACalculator;
 
 /**
  * Progression rules for undergraduate programmes
