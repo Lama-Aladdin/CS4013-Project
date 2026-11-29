@@ -114,7 +114,7 @@ public class ProgressionDecision {
         for (Module m : modulesToRepeat) {
             codes.add(m.getCode());
         }
-        return enrolment.getStudent().getID()
+        return enrolment.getStudent().getId()
                 + " | " + academicYear
                 + " | " + status
                 + " | QCA " + String.format("%.2f", qca)
