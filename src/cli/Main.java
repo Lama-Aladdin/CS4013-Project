@@ -49,6 +49,24 @@ public class Main {
             }
         }
 
+    if (menu == null) {
+            System.out.println("Unknown choice or ID.");
+            return;
+        }
+        menu.run();                                         // ← POLYMORPHISM: runs whichever menu it is
+
+        // 6. Save everything
+        try {
+            system.saveAll();
+            System.out.println("Saved. Goodbye!");
+        } catch (IOException ex) {
+            System.out.println("Could not save data: " + ex.getMessage());
+        }
+    }
+}
+
+    
+
         
 
     
