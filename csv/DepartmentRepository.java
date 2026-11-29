@@ -8,22 +8,22 @@ public class DepartmentRepository extends CsvRepository<Department> {
   }
 
   @Override
-    protected Department{
-      return Department(row[0], row[1]); 
+    protected Department fromRow(String[] row) {
+        return new Department(row[0], row[1]);
     }
 
-  @Override 
-    protected {
-      return (
-    } //unsure?
+  @Override
+    protected String[] toRow(Department d) {
+        return new String[] { d.getCode(), d.getName() };
+    }
 
   @Override
-    protected String getHeader(){
-      return "" //?
-  }
+    protected String getHeader() {
+        return "code,name";
+    }
 
   @Override
-    protected String getId(){
-      return //?
-      }
+    protected String getId(Department d) {
+        return d.getCode();
+    }
 }
