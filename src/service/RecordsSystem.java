@@ -23,12 +23,9 @@ if the student or programme doesn't exist
 package service;
 
 import java.io.IOException;
-import store.BookStore;
-import store.LoanStore;
-import store.MemberStore;
-import model.Book;
-import model.Loan;
-import model.Member;
+import java.util.List;
+import csv.*;
+import model.*;
 
 public class RecordsSystem{
 
@@ -38,14 +35,13 @@ public class RecordsSystem{
   private final StudentRepository students;
   private final EnrolmentRepository enrolments;
   
-  public RecordSystem(String ...){
-    departments = new DepartmentRepository( csv + "departments.csv")
-    faculty = new FacultyRepository( csv + "faculty.csv")
-    programmes = new ProgrammeRepository( csv + "programmes.csv")
-    students = new StudentRepository(csv + "students.csv")
-    enrolments = new EnrolmentRepository(csv + "enrolments.csv")
-    
-  }
+  public RecordsSystem(String folder) {
+    departments = new DepartmentRepository(folder + "departments.csv");
+    faculty = new FacultyRepository(folder + "faculty.csv", departments);
+    programmes = new ProgrammeRepository(folder + "programmes.csv", departments);
+    students = new StudentRepository(folder + "students.csv");
+    enrolments = new EnrolmentRepository(folder + "enrolments.csv", students, programmes);
+    }
 
   public void loadAll() throws IOExceeption{
     departments.loadAll();
@@ -65,23 +61,23 @@ public class RecordsSystem{
 
   //?
   public findStudent(String ID){
-    
+    return students.findById(id);
   }
 
   public findFaculty(String ID){
-    
+    return faculty.findById(id);
   }
 
   public findDepartment(String ID){
-    
+    return departments.findById(id);
   }
 
   public findProgramme(String ID){
-    
+    return programme.findById(id);
   }
 
   public void addStudent(Student s){
-    
+  
   }
 
   public void addProgramme(Programme p){
