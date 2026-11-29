@@ -1,10 +1,10 @@
 /*
 Tasks:
 • a constructor taking the folder ("csv/") that creates your 5 repositories in the right order,
-with a comment where Hugh's and Lama's repositories go
+with a comment where Hugh's and Lama's repositories go ✅
 
 • loadAll() and saveAll(), loading in the right order: departments → faculty, 
-programmes → students → enrolments
+programmes → students → enrolments✅
 
 • findStudent, findFaculty, findDepartment and 
 findProgramme (each takes an ID)
@@ -45,6 +45,22 @@ public class RecordsSystem{
     students = new StudentRepository(csv + "students.csv")
     enrolments = new EnrolmentRepository(csv + "enrolments.csv")
     
+  }
+
+  public void loadAll() throws IOExceeption{
+    departments.loadAll();
+    faculty.loadAll();
+    programmes.loadAll();
+    student.loadAll();
+    enrolments.loadAll();
+  }
+
+  public void saveAll() throws IOException{
+    departments.saveAll();
+    faculty.saveAll();
+    programmes.saveAll();
+    student.saveAll();
+    enrolments.saveAll();
   }
   
 }
