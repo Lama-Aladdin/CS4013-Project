@@ -26,7 +26,7 @@ and add getDepartment().
 
 */
 
-package ie.ul.records.model;
+package model;
 import java.util.List;
 import java.util.ArrayList; //mistake
 

@@ -11,7 +11,7 @@ an abstract method getRole() that returns a String ✅ -> an abstract method has
 Javadoc comments *
   */
 
-package ie.ul.records.model; // ?? change 
+package model; // ?? change 
 
 public abstract class Person {
   private String name;

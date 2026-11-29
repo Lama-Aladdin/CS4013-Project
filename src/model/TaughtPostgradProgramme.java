@@ -1,4 +1,4 @@
-package ie.ul.records.model;
+package model;
 
 public class TaughtPostgradProgramme extends Programme{
 

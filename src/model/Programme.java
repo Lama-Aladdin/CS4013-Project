@@ -17,7 +17,7 @@ an abstract method getLevel() that returns a String
 
 */
 
-package ie.ul.records.model;
+package model;
 
 public abstract class Programme { //why do abstract classes need public/private
   private String code;

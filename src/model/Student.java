@@ -16,7 +16,7 @@ Add Javadoc on both classes, both constructors and getRole()
 
 */
 
-package ie.ul.records.model;
+package model;
 
 public class Student extends Person {
 

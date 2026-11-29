@@ -7,7 +7,7 @@ overrides getLevel() to return "Undergraduate",
 
 */
 
-package ie.ul.records.model;
+package model;
 
 public class UndergradProgramme extends Programme{
 

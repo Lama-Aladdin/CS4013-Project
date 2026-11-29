@@ -6,7 +6,7 @@ passes them to super(...).
 It overrides getRole() to return "Student".
 */
 
-package ie.ul.records.model;
+package model;
 
 public class Faculty extends Person {
    private Department department;
