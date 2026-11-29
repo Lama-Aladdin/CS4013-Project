@@ -84,10 +84,17 @@ public class TaughtPostgradProgressionRule implements ProgressionRule {
         // Dissertation is the only issue.
         if (qca >= MIN_QCA && deficient.isEmpty() && !dissertationPassed) {
             status = ProgressionStatus.ANNUAL_REPEATS;
-            modulesForDecision = new ArrayList<>();
-            Module dissertation = ((TaughtPostgradProgramme) e.getProgramme()).getDissertation();
-            modulesForDecision.add(dissertation);
-            note = "Dissertation below C3";
+                       modulesForDecision = new ArrayList<>();
+            String dissertationCode =
+                    ((TaughtPostgradProgramme) e.getProgramme()).getDissertation();
+            for (ModuleResult result : results) {
+                if (result.getModule().getCode().equals(dissertationCode)) {
+                    modulesForDecision.add(result.getModule());
+                }
+            }
+            note = modulesForDecision.isEmpty()
+                    ? "Dissertation result missing"
+                    : "Dissertation below C3";
 
             // Step 6: Residual QCA / repeat count.
         } else if (residualQca < MIN_QCA) {
