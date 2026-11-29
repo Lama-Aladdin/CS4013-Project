@@ -18,6 +18,8 @@ an abstract method getLevel() that returns a String
 */
 
 package model;
+import rules.ProgressionRule;
+
 
 public abstract class Programme { //why do abstract classes need public/private
   private String code;
@@ -48,8 +50,9 @@ public abstract class Programme { //why do abstract classes need public/private
     return department;
   }
 
-  public abstract String getLevel(){ 
-  }  
+  public abstract String getLevel();
+
+  public abstract ProgressionRule getProgressionRule();
   
   
 }
