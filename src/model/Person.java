@@ -1,53 +1,56 @@
-/* Abstract class = a general type that cant be created on its own, new Person() isnt allowed
-Subclasses can be created
-Private fields with public getters -> other classes can read date but not change it directly (encapsulation)
-*/
+package model;
 
-/* Tasks:
-fields: id, name, email (all String) ✅ 
-a constructor that sets all three ✅ -> no reutrn type
-a getter for each field ✅ -> public for this one
-an abstract method getRole() that returns a String ✅ -> an abstract method has no body
-Javadoc comments *
-  */
-
-package model; // ?? change 
-
+/**
+ * A person in the UL records system.
+ * Abstract: only a Student or a Faculty member can be created.
+ */
 public abstract class Person {
   private String name;
   private String email;
-  private String id; // int? ID is label, not something to do math with
+  private String id; // ID is a label, not something to do maths with
 
-  /* this = constructor. runs once when an object (new student (n,e,id)) is created. this. puts
-  values into the field */
-  public Person(String name, String email, String id) {
+  /**
+   * Creates a person.
+   *
+   * @param id the person's ID
+   * @param name the person's full name
+   * @param email the person's email address
+   */
+  public Person(String id, String name, String email) {
     this.name = name;
     this.email = email;
     this.id = id;
     }
 
-  /*Getters, theyre public. the only way other classes can read them.
-Example: Transcript calls student.getName()
- */
+  /**
+   * @return the person's full name
+   */
   public String getName() {
     return name;
   }
 
+  /**
+   * @return the person's email address
+   */
   public String getEmail(){
     return email;
   }
 
-  public String getID(){
+  /**
+   * @return the person's ID
+   */
+  public String getId(){
     return id;
   }
 
-  //an abstract method has no body
-  public abstract String getRole() {
-  }
+  /**
+   * Says what role this person has in the system.
+   * Each subclass gives its own answer.
+   *
+   * @return the role, e.g. "Student" or "Faculty"
+   */
+  public abstract String getRole();
 }
-
-  
-
   
 
   
