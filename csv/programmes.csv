@@ -1,0 +1,5 @@
+code,name,type,durationYears,departmentCode
+LM121,BSc Computer Science,UNDERGRAD,4,CSIS
+MSCSD,MSc Software Development,TAUGHT_PG,1,CSIS
+PHDCS,PhD Computer Science,RESEARCH,4,CSIS
+LM060,BSc Mathematics,UNDERGRAD,4,MATH
