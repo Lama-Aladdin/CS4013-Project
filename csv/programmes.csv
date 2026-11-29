@@ -1,5 +1,5 @@
-code,name,type,durationYears,departmentCode
-LM121,BSc Computer Science,Undergraduate,4,CSIS
-MSCSD,MSc Software Development,Taught Postgraduate,1,CSIS
-PHDCS,PhD Computer Science,Research,4,CSIS
-LM060,BSc Mathematics,Undergraduate,4,MATH
+code,name,type,durationYears,departmentCode,dissertation
+LM121,BSc Computer Science,Undergraduate,4,CSIS,
+MSCSD,MSc Software Development,Taught Postgraduate,1,CSIS,CS6999
+PHDCS,PhD Computer Science,Research,4,CSIS,
+LM060,BSc Mathematics,Undergraduate,4,MATH,
