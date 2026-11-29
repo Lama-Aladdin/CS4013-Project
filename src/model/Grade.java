@@ -10,7 +10,7 @@ public enum Grade {
     C2(2.40, true, true),
     C3(2.00, true, true),
     D1(1.60, true, true),
-    D2(1.20, true, true),
+    P(0.00, true, false),
     F(0.00, false, true),
     NG(0.00, false, true),
     I(0.00, false, false),
