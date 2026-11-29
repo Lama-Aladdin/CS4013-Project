@@ -8,6 +8,8 @@ overrides getLevel() to return "Undergraduate",
 */
 
 package model;
+import rules.ProgressionRule;
+import rules.UndergradProgressionRule;
 
 public class UndergradProgramme extends Programme{
 
@@ -18,5 +20,10 @@ public class UndergradProgramme extends Programme{
 @Override
   public String getLevel(){
     return "Undergraduate";
+  }
+
+@Override
+  public ProgressionRule getProgressionRule(){
+    return new UndergradProgressionRule();
   }
 }
