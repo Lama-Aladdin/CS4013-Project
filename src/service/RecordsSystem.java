@@ -76,14 +76,19 @@ public class RecordsSystem{
     return programme.findById(id);
   }
 
+  //?
   public void addStudent(Student s){
-  
+    students.add(s); 
   }
 
   public void addProgramme(Programme p){
+    programmes.add(p); 
+    p.getDepartment().addProgramme(p);
     
   }
 
-  
-  
+  public List<Enrolment> getEnrolments(){
+    return enrolments.getAll();
+  }
+
 }
