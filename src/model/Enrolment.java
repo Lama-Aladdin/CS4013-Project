@@ -86,4 +86,10 @@ public class Enrolment{
     this.yearOfStudy = yearOfStudy;
     }
 
+    public String getAcademicYear() {
+    int first = Integer.parseInt(startYear.substring(0, 4)) + (yearOfStudy - 1);
+    int second = (first + 1) % 100;
+    return first + "/" + String.format("%02d", second);
+}
+
 }
