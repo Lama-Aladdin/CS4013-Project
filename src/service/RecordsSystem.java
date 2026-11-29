@@ -92,8 +92,14 @@ public class RecordsSystem{
   }
 
   public Enrolment registerStudent(String studentId, String programmeCode, String startYear){
-    Student = new findStudent();
-    
+    Student = findStudent(studentId);
+    Programme p = findProgramme(programmeCode);
+    if (s == null || p == null) { 
+      throw new IllegalArgumentException("Unknown student or programme");
+    }
+    Enrolment e = new Enrolment(s, p, startYear);
+    enrolments.add(e);
+    return e;   
   }
 
 }
