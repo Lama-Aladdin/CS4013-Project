@@ -80,5 +80,10 @@ public class Enrolment{
         }
     }
     return new ArrayList<>(best.values());
-  
+
+    public Enrolment(Student student, Programme programme, String startYear, int yearOfStudy) {
+    this(student, programme, startYear);
+    this.yearOfStudy = yearOfStudy;
+    }
+
 }
