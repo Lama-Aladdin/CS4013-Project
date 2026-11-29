@@ -80,8 +80,8 @@ public class Enrolment{
             best.put(code, r);                          
         }
     }
-    }
     return new ArrayList<>(best.values());
+  }
 
     public Enrolment(Student student, Programme programme, String startYear, int yearOfStudy) {
     this(student, programme, startYear);
