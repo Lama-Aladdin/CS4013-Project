@@ -1,20 +1,3 @@
-/*
-A field can hold another object, not just text/numbers
-Thats how classes link together:
-an enrolment holds a student and a programme
-logic method checks a rule before changing anything
-rule broken -> throw new IllegalStateException("reason")
-
-*/
-
-/* Tasks:
-fields student (Student), programme (Programme), startYear (String, e.g. "2026/27") and yearOfStudy (int)
-a constructor that takes student, programme and startYear. It sets yearOfStudy to 1 and calls student.addEnrolment(this).
-a getter for each field
-advanceYear(): if the student is already in the final year (programme.getDurationYears()), throw an IllegalStateException. Otherwise, add 1 to yearOfStudy.
-
-update student.java
-*/
 package model;
 
 import java.util.ArrayList;
@@ -22,7 +5,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-
+/**
+ * Links one student to one programme, tracks their year of study,
+ * and holds their module results.
+ */
 public class Enrolment{
   private Student student;
   private Programme programme;
@@ -30,6 +16,14 @@ public class Enrolment{
   private int yearOfStudy;
   private List<ModuleResult> results = new ArrayList<>();
 
+  /**
+   * Enrols a student on a programme, starting in year 1,
+   * and records the enrolment on the student.
+   *
+   * @param student the student being enrolled
+   * @param programme the programme they are joining
+   * @param startYear the academic year they start, e.g. "2026/27"
+   */
   public Enrolment(Student student, Programme programme, String startYear){
     this.student = student;
     this.programme = programme;
@@ -38,22 +32,39 @@ public class Enrolment{
     student.addEnrolment(this);
   }
 
+  /**
+   * @return the enrolled student
+   */
   public Student getStudent(){
     return student;
   }
 
+  /**
+   * @return the programme the student is enrolled on
+   */
   public Programme getProgramme(){
     return programme;
   }
 
+  /**
+   * @return the academic year the student started, e.g. "2025/26"
+   */
   public String getStartYear(){
     return startYear;
   }
 
+  /**
+   * @return the student's current year of study
+   */
   public int getYearOfStudy(){
     return yearOfStudy;
   }
 
+  /**
+   * Moves the student up one year of study.
+   *
+   * @throws IllegalStateException if the student is already in the final year
+   */
   public void advanceYear(){
     if (yearOfStudy >= programme.getDurationYears()) {
       throw new IllegalStateException("Already in final year");
@@ -62,14 +73,29 @@ public class Enrolment{
     }
   }
 
+  /**
+   * Records a module result for this enrolment.
+   *
+   * @param r the result to add
+   */
   public void addResult(ModuleResult r){
     results.add(r);
   }
 
+  /**
+   * @return a copy of every result, including repeat attempts
+   */
   public List<ModuleResult> getResults(){
     return new ArrayList<>(results);
   }
 
+  /**
+   * Gives one result per module: the attempt with the best effective grade.
+   * Repeat grades are capped at C3 and the higher grade stands
+   * (Handbook 2026/27, section 3.2.6.1).
+   *
+   * @return the best result for each module
+   */
   public List<ModuleResult> getBestResults() {
     Map<String, ModuleResult> best = new LinkedHashMap<>(); 
     for (ModuleResult r : results) {
@@ -83,11 +109,26 @@ public class Enrolment{
     return new ArrayList<>(best.values());
   }
 
+    /**
+     * Re-creates an enrolment loaded from a file, at a given year of study.
+     *
+     * @param student the student
+     * @param programme the programme
+     * @param startYear the academic year they started
+     * @param yearOfStudy their current year of study
+     */
     public Enrolment(Student student, Programme programme, String startYear, int yearOfStudy) {
     this(student, programme, startYear);
     this.yearOfStudy = yearOfStudy;
     }
 
+    /**
+     * Works out the student's current academic year from their start year
+     * and year of study. For example, started "2025/26" and now in year 2
+     * gives "2026/27".
+     *
+     * @return the current academic year, e.g. "2026/27"
+     */
     public String getAcademicYear() {
     int first = Integer.parseInt(startYear.substring(0, 4)) + (yearOfStudy - 1);
     int second = (first + 1) % 100;
