@@ -15,6 +15,7 @@ advanceYear(): if the student is already in the final year (programme.getDuratio
 
 update student.java
 */
+package model;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -29,7 +30,7 @@ public class Enrolment{
   private int yearOfStudy;
   private List<ModuleResult> results = new ArrayList<>();
 
-  public Enrolment(String student, String programme, String startYear){
+  public Enrolment(Student student, Programme programme, String startYear){
     this.student = student;
     this.programme = programme;
     this.startYear = startYear;
@@ -78,6 +79,7 @@ public class Enrolment{
                 || r.getEffectiveGrade().getQpv() > current.getEffectiveGrade().getQpv()) {
             best.put(code, r);                          
         }
+    }
     }
     return new ArrayList<>(best.values());
 
