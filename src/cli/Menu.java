@@ -10,5 +10,18 @@ public abstract class Menu{
     this.system = system;
     this.scanner = scanner;
   }
+
+  public void run(){
+    for(options){}
     
+  }
+
+  public void abstract showOptions(){
+    
+  }
+
+  public void abstract handleChoice(){
+    
+  }
+  
 }
