@@ -1,4 +1,6 @@
 package model;
+import rules.ProgressionRule;
+import rules.ResearchProgressionRule;
 
 public class ResearchProgramme extends Programme{
 
@@ -9,5 +11,10 @@ public class ResearchProgramme extends Programme{
 @Override
   public String getLevel(){
     return "Research";
+  }
+  
+@Override
+  public ProgressionRule getProgressionRule(){
+    return new ResearchProgressionRule();
   }
 }
