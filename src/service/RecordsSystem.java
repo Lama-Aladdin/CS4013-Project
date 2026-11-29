@@ -84,11 +84,16 @@ public class RecordsSystem{
   public void addProgramme(Programme p){
     programmes.add(p); 
     p.getDepartment().addProgramme(p);
-    
+  
   }
 
   public List<Enrolment> getEnrolments(){
     return enrolments.getAll();
+  }
+
+  public Enrolment registerStudent(String studentId, String programmeCode, String startYear){
+    Student = new findStudent();
+    
   }
 
 }
