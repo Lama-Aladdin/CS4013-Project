@@ -62,5 +62,32 @@ public class RecordsSystem{
     student.saveAll();
     enrolments.saveAll();
   }
+
+  //?
+  public findStudent(String ID){
+    
+  }
+
+  public findFaculty(String ID){
+    
+  }
+
+  public findDepartment(String ID){
+    
+  }
+
+  public findProgramme(String ID){
+    
+  }
+
+  public void addStudent(Student s){
+    
+  }
+
+  public void addProgramme(Programme p){
+    
+  }
+
+  
   
 }
