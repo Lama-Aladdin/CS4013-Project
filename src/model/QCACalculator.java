@@ -92,6 +92,23 @@ public class QCACalculator {
     }
 
     /**
+     * Residual QCA — excludes deficient and compensatable grades.
+     * Used by progression rules to decide if repeats can help.
+     */
+    public static double residualQCA(Enrolment enrolment) {
+        List<ModuleResult> filtered = new ArrayList<>();
+
+        for (ModuleResult r : enrolment.getBestResults()) {
+            Grade g = r.getEffectiveGrade();
+            if (!g.isDeficient() && !g.canBeCompensated()) {
+                filtered.add(r);
+            }
+        }
+
+        return calculateQCA(filtered);
+    }
+
+    /**
      * Works out the year of study from academic year strings.
      */
     private static int yearFromAcademicYear(String academicYear, String startYear) {
