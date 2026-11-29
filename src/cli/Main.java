@@ -28,5 +28,29 @@ public class Main {
         System.out.print("Choice: ");
         String role = scanner.nextLine().trim();
 
+        System.out.print("Enter your ID: ");
+        String id = scanner.nextLine().trim();
+
+        Menu menu = null;
+        if (role.equals("1")) {
+            Student s = system.findStudent(id);
+            if (s != null) {
+                menu = new StudentMenu(system, scanner, s);
+            }
+        } else if (role.equals("2")) {
+            Faculty f = system.findFaculty(id);
+            if (f != null) {
+                menu = new FacultyMenu(system, scanner, f);
+            }
+        } else if (role.equals("3")) {
+            Department d = system.findDepartment(id);
+            if (d != null) {
+                menu = new DepartmentMenu(system, scanner, d);
+            }
+        }
+
+        
+
+    
       
   
