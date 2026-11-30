@@ -18,9 +18,8 @@ Each member records their own AI use below: the date, what they asked, what they
 Tool used: Claude (Anthropic).
 
 ## Hugh
-
-_To be added by Hugh._
+Not completed at the time of submission – Hugh was unavailable. To be provided by Hugh.
 
 ## Lama
 
-_To be added by Lama._
+Not completed at the time of submission – Lama was unavailable. To be provided by Lama.
