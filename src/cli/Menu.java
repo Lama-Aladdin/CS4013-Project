@@ -54,6 +54,17 @@ public abstract class Menu{
     }
 
   /**
+   * Prints a prompt and reads one line of input.
+   *
+   * @param prompt the text to show, e.g. "Student ID: "
+   * @return what the user typed, without spaces at either end
+   */
+  protected String ask(String prompt){
+    System.out.print(prompt);
+    return scanner.nextLine().trim();
+  }
+
+  /**
    * Prints this menu's numbered options.
    */
   protected abstract void showOptions();
