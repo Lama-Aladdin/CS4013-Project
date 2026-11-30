@@ -44,5 +44,20 @@ regulation is implemented; each section covers one part of the system.
 _To be added._
 
 ## People, programmes, data and menus (Hira)
-
-_To be added._
+1. **IDs are text, not numbers.** Student, faculty and department IDs are
+   stored as Strings because they are labels, not values to calculate with.
+2. **Current enrolment.** A student's current enrolment is their most recent
+   one. New results are attached to it.
+3. **Academic year** is worked out as start year + (year of study − 1), so a
+   student who started in 2025/26 and is in year 2 is in 2026/27. Repeat years
+   are not tracked separately.
+4. **Repeat grades.** When a module is attempted more than once, the higher
+   grade stands, with annual repeats capped at C3 (Handbook 3.2.6.1).
+5. **Departments do the admin.** There is no separate admin user; a department
+   adds students, programmes and modules and registers students.
+6. **Lecturers** are linked to modules by their full name, so a faculty member
+   can only submit results for modules listing them as lecturer.
+7. **Taught postgraduate dissertations** are stored as a module code
+   (e.g. CS6999) in programmes.csv.
+8. **CSV files** use commas as separators, so no value may contain a comma.
+   Data is saved back to the CSV files only when the user exits normally.
