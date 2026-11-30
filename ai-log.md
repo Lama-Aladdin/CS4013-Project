@@ -17,8 +17,13 @@ Each member records their own AI use below: the date, what they asked, what they
 
 Tool used: Claude (Anthropic).
 
-## Hugh
-Not completed at the time of submission – Hugh was unavailable. To be provided by Hugh.
+What I have used AI (Claude) for:
+
+Understanding the brief and the handbook, before first meeting with team.
+Design: understanding how my classes fit together — how QCACalculator uses ModuleResult.getEffectiveGrade(), how Transcript wraps Enrolment, how the CSV repositories follow the CsvRepository pattern, and what fields/constructors/methods each class needs.
+Code corrections and alignment written by Ai: reviewing my classes to fix issues and make sure variable names, method signatures and constructor parameters lined up correctly with teammates' code. Examples include removing D2 and adding P to Grade.java per the handbook, adding residualQCA() to QCACalculator after teammate feedback, and checking file/class names matched what RecordsSystem and Main.java expected.
+Strengthen coding knowledge, test questions on my code.
+Tooling help: GitHub website workflow for uploading and editing files.
 
 ## Lama
 
