@@ -22,4 +22,14 @@ Not completed at the time of submission – Hugh was unavailable. To be provided
 
 ## Lama
 
-Not completed at the time of submission – Lama was unavailable. To be provided by Lama.
+What I have used AI (Claude) for:
+
+1. Understanding the brief and the handbook: extracting the QCA, progression and award rules from the 2026/27 handbook.
+
+2. Design: suggesting the class structure, CRC card content, UML relationships and the package layout. It was used to compare with our design.
+
+Code reviews of the classes I wrote: AwardClass, ProgressionStatus, ProgressionDecision, ProgressionRule, and the three progression rules.
+
+Code written by AI, or largely by AI: a few updates in the final versions of ProgressionDecision and UndergradProgressionRule, the AwardClass Javadoc, the AwardClassTest improvements, UndergradProgressionRuleTest and ExamBoardTest, and the assumptions.md file.
+
+Tooling help: VS Code setup, JUnit, git and draw.io.
