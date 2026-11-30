@@ -13,7 +13,7 @@ ________________________________________________________________________________
 | 28 Nov 2026 | A step-by-step tutorial for Person, Student, Faculty, Department, Programme and its types, and Enrolment, with reference code containing deliberate mistakes | Explanations, hints and corrected versions of my code | Wrote my own attempts first, then fixed them using the feedback |
 | 29 Nov 2026 | Help with CsvRepository, the five repositories, RecordsSystem, Menu and Main | Working code for CsvRepository and the repositories; corrections to my RecordsSystem, Menu and Main | Wrote RecordsSystem, Menu and Main myself first; read every labelled part and committed each file separately |
 | 29 Nov 2026 | Javadoc comments for all my files, and fixes for compile errors | Javadoc comments and small bug fixes (constructor order, getId, missing brackets and methods) | Checked each change and committed it |
-| 30 Nov 2026 | Final integration: linking results to students, the three menus, test data, README, merged UML and generated Javadoc | Drafts of ResultRepository changes, RecordsSystem additions, StudentMenu, FacultyMenu, DepartmentMenu, results.csv, modules.csv, README.md and UML.drawio | Reviewed and tested the program before submitting |
+| 30 Nov 2026 | Final integration: linking results to students, the three menus, test data, README, merged UML and generated Javadoc | Drafts of ResultRepository changes, RecordsSystem additions, StudentMenu, FacultyMenu, DepartmentMenu, results.csv, modules.csv, README.md and UML.drawio | Reviewed and tested the program before submitting | Used AI to write hugh and lama's contirbution section (based on commits) |
 
 Tool used: Claude (Anthropic).
 
