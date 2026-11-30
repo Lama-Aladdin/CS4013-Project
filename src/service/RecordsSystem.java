@@ -19,7 +19,8 @@ public class RecordsSystem{
   private final ProgrammeRepository programmes;
   private final StudentRepository students;
   private final EnrolmentRepository enrolments;
-  // TODO Hugh: modules and results repositories. Lama: decisions repository.
+  private final ModuleRepository modules;
+  private final ResultRepository results;
 
   /**
    * Creates every repository, pointing at the CSV files in the given folder.
@@ -32,6 +33,8 @@ public class RecordsSystem{
     programmes = new ProgrammeRepository(folder + "programmes.csv", departments);
     students = new StudentRepository(folder + "students.csv");
     enrolments = new EnrolmentRepository(folder + "enrolments.csv", students, programmes);
+    modules = new ModuleRepository(folder + "modules.csv");
+    results = new ResultRepository(folder + "results.csv", modules, students);
     }
 
   /**
@@ -46,6 +49,9 @@ public class RecordsSystem{
     programmes.loadAll();
     students.loadAll();
     enrolments.loadAll();
+    modules.loadAll();
+    results.loadAll();
+    
   }
 
   /**
@@ -59,6 +65,8 @@ public class RecordsSystem{
     programmes.saveAll();
     students.saveAll();
     enrolments.saveAll();
+    modules.saveAll();
+    results.saveAll();
   }
 
   /**
@@ -138,6 +146,30 @@ public class RecordsSystem{
     Enrolment e = new Enrolment(s, p, startYear);
     enrolments.add(e);
     return e;   
+  }
+
+  /**
+   * @param code the module code
+   * @return the module, or null if not found
+   */
+  public Module findModule(String code){
+    return modules.findById(code);
+  }
+
+  /**
+   * @return all modules
+   */
+  public List<Module> getModules(){
+    return modules.getAll();
+  }
+
+  /**
+   * Adds a new module.
+   *
+   * @param m the module to add
+   */
+  public void addModule(Module m){
+    modules.add(m);
   }
 
 }
