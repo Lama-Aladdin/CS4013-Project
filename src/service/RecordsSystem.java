@@ -1,6 +1,7 @@
 package service;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import csv.*;
 import model.*;
@@ -39,7 +40,8 @@ public class RecordsSystem{
 
   /**
    * Loads every file, in an order where each file can find what it links to:
-   * departments, then faculty and programmes, then students, then enrolments.
+   * departments, then faculty and programmes, then students, then enrolments,
+   * then modules, then results.
    *
    * @throws IOException if a file can't be read
    */
@@ -51,7 +53,6 @@ public class RecordsSystem{
     enrolments.loadAll();
     modules.loadAll();
     results.loadAll();
-    
   }
 
   /**
@@ -148,6 +149,7 @@ public class RecordsSystem{
     return e;   
   }
 
+
   /**
    * @param code the module code
    * @return the module, or null if not found
@@ -170,6 +172,71 @@ public class RecordsSystem{
    */
   public void addModule(Module m){
     modules.add(m);
+  }
+
+  /**
+   * Finds the modules taught by a faculty member, matched on the lecturer's name.
+   *
+   * @param f the faculty member
+   * @return the modules they teach
+   */
+  public List<Module> getModulesTaughtBy(Faculty f){
+    List<Module> taught = new ArrayList<>();
+    for (Module m : modules.getAll()) {
+      if (m.getLecturer().equals(f.getName())) {
+        taught.add(m);
+      }
+    }
+    return taught;
+  }
+
+  /**
+   * Records a student's grade in a module, on their current enrolment.
+   *
+   * @param studentId the student's ID
+   * @param moduleCode the module's code
+   * @param gradeText the grade as typed, e.g. "B2"
+   * @param attemptType first attempt, annual repeat or link-in
+   * @param academicYear the academic year, e.g. "2026/27"
+   * @return the new result
+   * @throws InvalidGradeException if the grade doesn't exist
+   * @throws IllegalArgumentException if the student or module doesn't exist
+   */
+  public ModuleResult recordResult(String studentId, String moduleCode, String gradeText,
+                                   AttemptType attemptType, String academicYear) throws InvalidGradeException {
+    Module m = findModule(moduleCode);
+    if (m == null || findStudent(studentId) == null) {
+      throw new IllegalArgumentException("Unknown student or module");
+    }
+    Grade g = Grade.fromText(gradeText);
+    ModuleResult r = new ModuleResult(m, g, m.getSemester(), attemptType, academicYear);
+    results.addFor(studentId, r);
+    return r;
+  }
+
+  /**
+   * Builds the transcript for a student's current enrolment.
+   *
+   * @param s the student
+   * @return the transcript, or null if the student isn't enrolled
+   */
+  public Transcript getTranscript(Student s){
+    Enrolment e = s.getCurrentEnrolment();
+    return (e == null) ? null : new Transcript(e);
+  }
+
+  /**
+   * Holds an exam board for a department: every enrolled student with
+   * results is evaluated with their own programme's progression rule.
+   *
+   * @param d the department holding the board
+   * @param academicYear the academic year being reviewed
+   * @param semester the semester being reviewed
+   * @return one decision per student reviewed
+   */
+  public List<ProgressionDecision> runExamBoard(Department d, String academicYear, int semester){
+    ExamBoard board = new ExamBoard(d, academicYear, semester);
+    return board.run(getEnrolments());
   }
 
 }
