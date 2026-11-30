@@ -41,7 +41,17 @@ regulation is implemented; each section covers one part of the system.
 
 ## QCA and grading (Hugh)
 
-_To be added._
+_Written by Hira from the code, as Hugh was unavailable at submission._
+
+1. **QCA** = total quality points ÷ quality credits, rounded to 2 decimal places.
+   Grades that don't count in the QCA (P, I, I2, M, N) are left out.
+2. **Repeated modules:** only the best attempt per module is used. Annual repeat
+   grades are capped at C3 (Handbook 2026/27, section 3.2.6.1).
+3. **Award QCA:** Year 1 is excluded, Year 2 counts once and Years 3+ count
+   twice (the 1:2:2 weighting).
+4. **Residual QCA** leaves out deficient grades and D1, and is used by the
+   progression rules.
+5. **Semester QCA** counts every attempt in that semester, including repeats.
 
 ## People, programmes, data and menus (Hira)
 1. **IDs are text, not numbers.** Student, faculty and department IDs are
